@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="NOIR — иммерсивная презентация вымышленного аромата, от обсидиана до флакона. Концепт Gornostaev Studio.">
+<meta name="theme-color" content="#000000">
+<link rel="preload" as="image" href="frames/frame-0001.webp" media="(min-width: 701px)">
+<link rel="preload" as="image" href="frames-mobile/frame-0001.webp" media="(max-width: 700px)">
+<title>NOIR — The Art of Darkness</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="#top" class="brand">N O I R</a><a href="#fragrance" class="nav-link">Об аромате <span>↗</span></a></header>
+<main id="top">
+<section class="sequence" id="sequence" aria-label="Интерактивное превращение обсидиана во флакон">
+  <div class="stage">
+    <canvas id="canvas" aria-hidden="true"></canvas>
+    <div class="shade"></div>
+    <div class="intro" id="intro"><p class="eyebrow">THE ART OF DARKNESS</p><h1>Рождён<br>из темноты.</h1><p>Обсидиан. Золото. Аромат.</p></div>
+    <div class="outro" id="outro"><p class="eyebrow">EAU DE PARFUM</p><h2>NOIR</h2><p>Откройте силу тишины.</p><a class="cta" href="#craft">Искусство деталей ↓</a></div>
+    <div class="setup" id="setup" role="status" hidden>Подготовка анимации…</div>
+    <div class="scroll-note" id="hint">Прокрутите, чтобы раскрыть аромат <span>↓</span></div>
+    <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+  </div>
+</section>
+<section class="craft" id="craft" aria-label="Искусство деталей">
+  <div class="craft-stage">
+    <article class="craft-panel">
+      <img src="assets/detail-01.webp" alt="Шлифованная золотистая крышка флакона" loading="lazy" decoding="async">
+      <div class="craft-copy">
+        <p class="craft-label">THE ART OF DETAILS</p>
+        <h2>Golden<br>Touch.</h2>
+        <p>Точность в каждой детали.</p>
+      </div>
+    </article>
+    <article class="craft-panel">
+      <img src="assets/detail-02.webp" alt="Полированные грани чёрного стекла" loading="lazy" decoding="async">
+      <div class="craft-copy">
+        <p class="craft-label">SCULPTED BY DARKNESS</p>
+        <h2>Obsidian<br>Glass.</h2>
+        <p>Геометрия, рождённая природой.</p>
+      </div>
+    </article>
+    <article class="craft-panel">
+      <img src="assets/detail-03.webp" alt="Массивное стеклянное основание флакона" loading="lazy" decoding="async">
+      <div class="craft-copy">
+        <p class="craft-label">ABSOLUTE PRECISION</p>
+        <h2>Pure<br>Perfection.</h2>
+        <p>Совершенство в каждой грани.</p>
+      </div>
+    </article>
+    <div class="craft-indicators" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</section>
+<section class="essence" id="fragrance" aria-labelledby="essence-title">
+  <div class="essence-visual" aria-hidden="true">
+    <div class="essence-image is-active"><img src="assets/essence-amber.webp" alt="" loading="lazy"></div>
+    <div class="essence-image"><img src="assets/essence-oud.webp" alt="" loading="lazy"></div>
+    <div class="essence-image"><img src="assets/essence-smoke.webp" alt="" loading="lazy"></div>
+  </div>
+  <div class="essence-inner">
+    <div class="essence-head">
+      <p class="essence-kicker">THE ESSENCE</p>
+      <h2 id="essence-title">Анатомия<br>аромата.</h2>
+      <p>Три грани темноты. Выберите ноту, чтобы раскрыть её характер.</p>
+    </div>
+    <div class="essence-selector" aria-label="Ноты аромата">
+      <button class="essence-note is-active" type="button" aria-pressed="true" data-note="0">
+        <span class="note-index">01</span><span class="note-name">Amber <small>Амбра</small></span><span class="note-arrow" aria-hidden="true">↗</span>
+      </button>
+      <button class="essence-note" type="button" aria-pressed="false" data-note="1">
+        <span class="note-index">02</span><span class="note-name">Oud Wood <small>Уд</small></span><span class="note-arrow" aria-hidden="true">↗</span>
+      </button>
+      <button class="essence-note" type="button" aria-pressed="false" data-note="2">
+        <span class="note-index">03</span><span class="note-name">Smoke <small>Дым</small></span><span class="note-arrow" aria-hidden="true">↗</span>
+      </button>
+    </div>
+    <div class="essence-description" aria-live="polite" aria-atomic="true">
+      <p class="essence-character" id="essence-character">Тепло. Глубина. Притяжение.</p>
+      <p id="essence-detail">Медовые оттенки амбры окутывают композицию мягким золотым теплом.</p>
+    </div>
+    <a class="essence-return" href="#finale">Открыть NOIR <span>↓</span></a>
+  </div>
+</section>
+<section class="finale" id="finale" aria-labelledby="finale-title">
+  <div class="finale-stage">
+  <div class="finale-visual" aria-hidden="true">
+    <img src="assets/noir-finale.webp" alt="" loading="lazy">
+  </div>
+  <div class="finale-inner">
+    <p class="finale-kicker">EAU DE PARFUM</p>
+    <h2 id="finale-title">NOIR<span>.</span></h2>
+    <p class="finale-tagline">Тишина имеет форму.</p>
+    <p class="finale-description">Амбра. Уд. Дым. Три грани одного характера — от первого проблеска до последнего аккорда.</p>
+    <a class="finale-cta" href="#top">Повторить историю <span aria-hidden="true">↑</span></a>
+  </div>
+  <p class="finale-scroll" aria-hidden="true">Прокрутите, чтобы раскрыть NOIR ↓</p>
+  <div class="finale-progress" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+</main>
+<footer>NOIR — вымышленный бренд. Концепт Gornostaev Studio.</footer>
+<script src="app.js" defer></script>
+<script src="craft.js" defer></script>
+<script src="essence.js" defer></script>
+<script src="finale.js" defer></script>
+</body>
+</html>
