@@ -10,7 +10,95 @@
   const setup=document.getElementById("setup");
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const mobile=matchMedia("(max-width: 700px)").matches;
-  const folder=mobile?"frames-mobile":"frames";
+  if(mobile){startMobile();return;}
+  const folder="frames";
+  function startMobile(){
+    // Eight independently decoded sheets replace 120 individual network requests.
+    const tileW=624,tileH=580,columns=4,perSheet=8,sheetCount=8,total=64;
+    const sheets=new Map(), loading=new Set(), failedSheets=new Set();
+    const stage=canvas.closest(".stage");
+    const clampMobile=(n,min=0,max=1)=>Math.max(min,Math.min(max,n));
+    let frame=0,shown=-1,scheduled=false,lastProgress=-1,previousWidth=0,previousHeight=0;
+    function scheduleMobile(){
+      if(!scheduled){scheduled=true;requestAnimationFrame(updateMobile);}
+    }
+    function requestSheet(n){
+      if(n<0||n>=sheetCount||sheets.has(n)||loading.has(n)||failedSheets.has(n))return;
+      const img=new Image();
+      loading.add(n);
+      img.decoding="async";
+      img.fetchPriority=n===Math.floor(frame/perSheet)?"high":"low";
+      img.src="mobile-atlas/sheet-"+n+".webp?v=2";
+      const decoded=typeof img.decode==="function"?img.decode():new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;});
+      decoded.then(()=>{
+        loading.delete(n);sheets.set(n,img);scheduleMobile();
+      },()=>{
+        loading.delete(n);failedSheets.add(n);scheduleMobile();
+      });
+    }
+    function pumpMobile(){
+      const group=Math.floor(frame/perSheet);
+      const order=[group];
+      for(let d=1;d<sheetCount;d++)order.push(group+d,group-d);
+      for(const n of order){
+        if(loading.size>=3)break;
+        requestSheet(n);
+      }
+    }
+    function drawMobile(){
+      if(!sheets.size)return;
+      let drawFrame=frame;
+      if(!sheets.has(Math.floor(drawFrame/perSheet))){
+        let distance=Infinity;
+        for(const n of sheets.keys()){
+          const candidate=clampMobile(frame,n*perSheet,n*perSheet+perSheet-1);
+          if(Math.abs(candidate-frame)<distance){drawFrame=candidate;distance=Math.abs(candidate-frame);}
+        }
+      }
+      if(shown===drawFrame)return;
+      const img=sheets.get(Math.floor(drawFrame/perSheet));
+      const slot=drawFrame%perSheet,sx=(slot%columns)*tileW,sy=Math.floor(slot/columns)*tileH;
+      const w=canvas.width,h=canvas.height;
+      const scale=Math.min(w*1.14/tileW,h/tileH);
+      const iw=tileW*scale,ih=tileH*scale;
+      ctx.fillStyle="#000";ctx.fillRect(0,0,w,h);
+      ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="medium";
+      ctx.drawImage(img,sx,sy,tileW,tileH,(w-iw)/2,(h-ih)/2,iw,ih);
+      shown=drawFrame;setup.hidden=true;
+    }
+    function resizeMobile(){
+      const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5);
+      const w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));
+      if(w!==previousWidth||h!==previousHeight){
+        canvas.width=w;canvas.height=h;previousWidth=w;previousHeight=h;shown=-1;
+      }
+      scheduleMobile();
+    }
+    function updateMobile(){
+      scheduled=false;
+      const range=Math.max(1,sequence.offsetHeight-stage.clientHeight);
+      const p=reduced.matches?1:clampMobile(-sequence.getBoundingClientRect().top/range);
+      frame=Math.round(p*(total-1));
+      if(p!==lastProgress){
+        intro.style.opacity=String(1-clampMobile((p-.04)/.32));
+        const visible=clampMobile((p-.65)/.25);
+        outro.style.opacity=String(visible);
+        outro.style.pointerEvents=visible>.95?"auto":"none";
+        outro.inert=visible<=.95;
+        hint.style.opacity=String(1-clampMobile(p*3));
+        progressBar.style.width=(p*100)+"%";
+        lastProgress=p;
+      }
+      pumpMobile();drawMobile();
+      if(!sheets.size&&failedSheets.size===sheetCount){
+        setup.hidden=false;setup.textContent="Не удалось загрузить анимацию. Обновите страницу.";
+      }
+    }
+    addEventListener("scroll",scheduleMobile,{passive:true});
+    addEventListener("resize",resizeMobile,{passive:true});
+    reduced.addEventListener("change",scheduleMobile);
+    resizeMobile();
+  }
   const maxCache=mobile?18:24;
   const maxPending=mobile?4:6;
   const images=new Map(),pending=new Map(),failed=new Set();
